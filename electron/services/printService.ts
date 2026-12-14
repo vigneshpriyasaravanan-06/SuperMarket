@@ -14,7 +14,17 @@ function escapeHtml(str: string): string {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
-
+function formatReceiptDateTime(isoDate: string): string {
+  return new Date(isoDate).toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+}
 export function build80mmReceiptHtml(sale: SaleRecord, settings: StoreSettings): string {
   const rowsHtml = sale.lines
     .map(
@@ -84,7 +94,7 @@ export function build80mmReceiptHtml(sale: SaleRecord, settings: StoreSettings):
     ${sale.status === 'CANCELLED' ? `<div class="status-badge">CANCELLED BILL</div>` : ''}
   </div>
   <div class="hr"></div>
-  <div class="tot-row"><span>Inv: <b>${escapeHtml(sale.invoiceNumber)}</b></span><span>${escapeHtml(sale.createdAt.slice(0, 16).replace('T', ' '))}</span></div>
+  <div class="tot-row"><span>Inv: <b>${escapeHtml(sale.invoiceNumber)}</b></span><span>${escapeHtml(formatReceiptDateTime(sale.createdAt))}</span></div>
   ${sale.customerName ? `<div>Customer: ${escapeHtml(sale.customerName)}</div>` : ''}
   <div class="hr"></div>
   <table>
