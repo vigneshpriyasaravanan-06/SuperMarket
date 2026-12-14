@@ -1,0 +1,53 @@
+
+export const IPC = {
+  SESSION_STATUS: 'session:status',
+  SESSION_UNLOCK: 'session:unlock',
+  SESSION_LOCK: 'session:lock',
+  SESSION_SET_PIN: 'session:setPin',
+
+  SETTINGS_GET: 'settings:get',
+  SETTINGS_UPDATE: 'settings:update',
+
+  PRODUCTS_LIST: 'products:list',
+  PRODUCTS_LOOKUP: 'products:lookup',
+  PRODUCTS_SAVE: 'products:save',
+  PRODUCTS_TOGGLE_ACTIVE: 'products:toggleActive',
+  PRODUCTS_DELETE: 'products:delete',
+
+  BATCHES_SAVE: 'batches:save',
+  STOCK_ADJUST: 'stock:adjust',
+
+  SUPPLIERS_LIST: 'suppliers:list',
+  SUPPLIERS_SAVE: 'suppliers:save',
+  SUPPLIER_PRODUCTS_LIST: 'supplier-products:list',
+  SUPPLIER_PRODUCTS_ADD: 'supplier-products:add',
+  SUPPLIER_PRODUCTS_REMOVE: 'supplier-products:remove',
+
+  PURCHASES_LIST: 'purchases:list',
+  PURCHASES_GET: 'purchases:get',
+  PURCHASES_UPDATE_SUPPLIER_INVOICE_NUMBER:
+  'purchases:update-supplier-invoice-number',
+  PURCHASES_CREATE: 'purchases:create',
+
+  SALES_PREVIEW: 'sales:preview',
+  SALES_CREATE: 'sales:create',
+  SALES_LIST: 'sales:list',
+  SALES_GET: 'sales:get',
+  SALES_CANCEL: 'sales:cancel',
+
+  PAYMENT_UPI_QR: 'payment:upiQr',
+  PAYMENT_VERIFY_UPI: 'payment:verifyUpi',
+
+  DASHBOARD_SUMMARY: 'dashboard:summary',
+
+  BACKUP_CREATE: 'backup:create',
+  BACKUP_LIST: 'backup:list',
+  BACKUP_RESTORE: 'backup:restore',
+  BACKUP_DOWNLOAD: 'backup:download',
+  BACKUP_RESTORE_FILE: 'backup:restore-file',
+
+  PRINT_RECEIPT_80MM: 'print:receipt80mm',
+  LOGS_EXPORT: 'logs:export',
+} as const;
+
+export type IpcChannel = (typeof IPC)[keyof typeof IPC];

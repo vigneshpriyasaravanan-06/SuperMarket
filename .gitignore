@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-electron/
+
+.env
+.env.*
+!.env.example
+
+*.db
+*.db-shm
+*.db-wal
+
+.DS_Store
+Thumbs.db
+
+data/
+release/
